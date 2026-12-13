@@ -103,15 +103,3 @@ python3 -m pytest tests/ -v
 Các test này giả lập (mock) Ollama, Nmap XML và phản hồi HTTP để kiểm tra logic
 xử lý JSON, retry, fallback và luồng chọn payload/đánh giá phản hồi.
 
-## 7. Lưu ý quan trọng khi viết báo cáo
-
-- `cve_suggestions` do `ai_enricher.py` đưa ra là **giả thuyết**, cần đối chiếu
-  với nguồn CVE tham chiếu (NVD) trước khi coi là CVE đã xác minh.
-- `ai_probe.py` chỉ triển khai cơ chế kiểm thử **một bước** trên danh sách
-  endpoint cố định (chọn payload → gửi → đánh giá), chưa có cơ chế đệ quy tự
-  động khám phá endpoint mới.
-- `STATS` trong `ai_common.py` ghi nhận tổng số lần gọi mô hình, số lần JSON sai
-  định dạng và tổng thời gian xử lý — dùng trực tiếp cho các chỉ số ở mục 3.3
-  (đánh giá B4/B5) trong báo cáo.
-- DVWA yêu cầu đăng nhập và đặt mức bảo mật trước khi kiểm thử; `ai_probe.py`
-  có sẵn hàm `dvwa_login()` dùng tài khoản mặc định theo tài liệu cài đặt DVWA.
