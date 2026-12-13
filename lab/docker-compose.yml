@@ -1,0 +1,41 @@
+version: "3.8"
+
+# Môi trường lab Docker cô lập cho đề tài Pentest Auto (mục 7 trong context đề tài).
+# Toàn bộ dịch vụ dùng chung một domain giả lập (ví dụ labchualohong.lab) ánh xạ
+# về 127.0.0.1 qua file hosts, mỗi ứng dụng chạy trên một cổng riêng.
+#
+# CHỈ chạy trên máy cá nhân, không public các dịch vụ này ra ngoài Internet.
+
+services:
+  # ---- DVWA: kiểm thử XSS, SQL Injection (cổng 8080) ----
+  dvwa:
+    image: vulnerables/web-dvwa
+    container_name: pentestauto_dvwa
+    environment:
+      - MYSQL_PASS=p@ssw0rd
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    networks:
+      - lab
+
+  # ---- Apache httpd 2.4.49: kiểm chứng CVE-2021-41773, CVE-2021-42013 (cổng 8081) ----
+  # Build riêng để bật mod_cgid và cgi-bin theo đúng điều kiện cấu hình được nêu
+  # trong khuyến cáo bảo mật chính thức của Apache cho hai CVE này.
+  apache-vuln:
+    build: ./apache-vuln
+    container_name: pentestauto_apache_vuln
+    ports:
+      - "8081:80"
+    restart: unless-stopped
+    networks:
+      - lab
+
+  # ---- Ollama: chạy mô hình ngôn ngữ lớn cục bộ cho ai_enricher.py và ai_probe.py ----
+
+networks:
+  lab:
+    name: pentestauto_lab
+
+volumes:
+  ollama_data:

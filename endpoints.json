@@ -1,0 +1,14 @@
+[
+    {
+        "port": 8080,
+        "path": "/vulnerabilities/sqli/",
+        "parameter": "id",
+        "method": "GET",
+        "extra_params": {
+            "Submit": "Submit"
+        },
+        "context_note": "DVWA SQL Injection endpoint. Authorized local lab.",
+        "dvwa_login": true
+    }
+]
+

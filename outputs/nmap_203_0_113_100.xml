@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///C:/Program Files (x86)/Nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.993 scan initiated Sun Dec 13 15:06:14 2026 as: nmap -sV -sC -p 8080,8081 -oX C:\\Pentest\\pentest_auto\\outputs\\nmap_203_0_113_100.xml 203.0.113.100 -->
+<nmaprun scanner="nmap" args="nmap -sV -sC -p 8080,8081 -oX C:\\Pentest\\pentest_auto\\outputs\\nmap_203_0_113_100.xml 203.0.113.100" start="1797149174" startstr="Sun Dec 13 15:06:14 2026" version="7.993" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="2" services="8080-8081"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="203.0.113.100" addrtype="ipv4"/>
+<address addr="00:0C:29:F2:2D:4D" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1797149177" endtime="1797149189"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="203.0.113.100" addrtype="ipv4"/>
+<address addr="00:0C:29:F2:2D:4D" addrtype="mac" vendor="VMware"/>
+<hostnames>
+</hostnames>
+<ports><port protocol="tcp" portid="8080"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="Apache httpd" version="2.4.25" extrainfo="(Debian)" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.25</cpe></service><script id="http-open-proxy" output="Proxy might be redirecting requests"/><script id="http-title" output="Did not follow redirect to login.php"><elem key="redirect_url">login.php</elem>
+</script><script id="http-server-header" output="Apache/2.4.25 (Debian)"><elem>Apache/2.4.25 (Debian)</elem>
+</script><script id="http-robots.txt" output="1 disallowed entry &#xa;/"/><script id="http-cookie-flags" output="&#xa;  /: &#xa;    PHPSESSID: &#xa;      httponly flag not set"><table key="/">
+<table key="PHPSESSID">
+<elem>httponly flag not set</elem>
+</table>
+</table>
+</script></port>
+<port protocol="tcp" portid="8081"><state state="open" reason="syn-ack" reason_ttl="63"/><service name="http" product="Apache httpd" version="2.4.49" extrainfo="(Unix)" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.49</cpe></service><script id="http-server-header" output="Apache/2.4.49 (Unix)"><elem>Apache/2.4.49 (Unix)</elem>
+</script><script id="http-title" output="Site doesn&apos;t have a title (text/html)."></script><script id="http-methods" output="&#xa;  Potentially risky methods: TRACE"><table key="Potentially risky methods">
+<elem>TRACE</elem>
+</table>
+</script></port>
+</ports>
+<times srtt="10921" rttvar="11906" to="100000"/>
+</host>
+<runstats><finished time="1797149189" timestr="Sun Dec 13 15:06:29 2026" summary="Nmap done at Sun Dec 13 15:06:29 2026; 1 IP address (1 host up) scanned in 15.30 seconds" elapsed="15.30" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
